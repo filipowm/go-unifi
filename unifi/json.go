@@ -1,6 +1,7 @@
 package unifi
 
 import (
+	"encoding/json"
 	"fmt"
 	"strconv"
 	"strings"
@@ -109,5 +110,25 @@ func (e *booleanishString) UnmarshalJSON(b []byte) error {
 		// "false", "disabled", "0", "", "null", and anything unrecognized → false.
 		*e = false
 	}
+	return nil
+}
+
+// fingerprintID accepts both JSON integer and decimal-string fingerprint IDs.
+// The public User field and its outbound representation remain integers.
+type fingerprintID int
+
+func (id *fingerprintID) UnmarshalJSON(data []byte) error {
+	var number *json.Number
+	if err := json.Unmarshal(data, &number); err != nil {
+		return fmt.Errorf("decoding fingerprint ID: %w", err)
+	}
+	if number == nil {
+		return nil
+	}
+	parsed, err := strconv.Atoi(number.String())
+	if err != nil {
+		return fmt.Errorf("parsing fingerprint ID: %w", err)
+	}
+	*id = fingerprintID(parsed)
 	return nil
 }
