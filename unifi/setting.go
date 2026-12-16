@@ -37,6 +37,7 @@ var settingFactories = map[string]func() any{
 	SettingLcmKey:                 func() any { return &SettingLcm{} },
 	SettingLocaleKey:              func() any { return &SettingLocale{} },
 	SettingMagicSiteToSiteVpnKey:  func() any { return &SettingMagicSiteToSiteVpn{} },
+	SettingMdnsKey:                func() any { return &SettingMdns{} },
 	SettingMgmtKey:                func() any { return &SettingMgmt{} },
 	SettingNetflowKey:             func() any { return &SettingNetflow{} },
 	SettingNetworkOptimizationKey: func() any { return &SettingNetworkOptimization{} },

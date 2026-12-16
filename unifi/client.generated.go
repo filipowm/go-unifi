@@ -301,6 +301,36 @@ type Client interface {
 
 	ReorderFirewallPolicies(ctx context.Context, site string, d *FirewallPolicyOrderUpdate) ([]FirewallZonePolicy, error)
 
+	// ListContentFilter lists the content filtering rules.
+	ListContentFilter(ctx context.Context, site string) ([]ContentFilter, error)
+
+	// GetContentFilter returns one content filtering rule.
+	GetContentFilter(ctx context.Context, site string, id string) (*ContentFilter, error)
+
+	// CreateContentFilter adds a content filtering rule.
+	CreateContentFilter(ctx context.Context, site string, d *ContentFilter) (*ContentFilter, error)
+
+	// UpdateContentFilter changes a content filtering rule.
+	UpdateContentFilter(ctx context.Context, site string, d *ContentFilter) (*ContentFilter, error)
+
+	// DeleteContentFilter removes a content filtering rule.
+	DeleteContentFilter(ctx context.Context, site string, id string) error
+
+	// ListWireguardPeers lists the peers of a WireGuard server network.
+	ListWireguardPeers(ctx context.Context, site string, networkID string) ([]WireguardPeer, error)
+
+	// GetWireguardPeer returns one peer of a WireGuard server network.
+	GetWireguardPeer(ctx context.Context, site string, networkID string, id string) (*WireguardPeer, error)
+
+	// CreateWireguardPeer adds a peer to a WireGuard server network.
+	CreateWireguardPeer(ctx context.Context, site string, networkID string, d *WireguardPeer) (*WireguardPeer, error)
+
+	// UpdateWireguardPeer changes a peer of a WireGuard server network.
+	UpdateWireguardPeer(ctx context.Context, site string, networkID string, d *WireguardPeer) (*WireguardPeer, error)
+
+	// DeleteWireguardPeer removes a peer from a WireGuard server network.
+	DeleteWireguardPeer(ctx context.Context, site string, networkID string, id string) error
+
 	// UpdateFirewallZonePolicy updates a resource
 	UpdateFirewallZonePolicy(ctx context.Context, site string, f *FirewallZonePolicy) (*FirewallZonePolicy, error)
 

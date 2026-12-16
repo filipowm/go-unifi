@@ -423,6 +423,10 @@ func customizeBaseType(resource *Resource) {
 		baseType.Fields["Model"] = NewFieldInfo("Model", "model", "string", "", "", true, false, "")
 		baseType.Fields["State"] = NewFieldInfo("State", "state", "DeviceState", "", "", false, false, "")
 		baseType.Fields["Type"] = NewFieldInfo("Type", "type", "string", "", "", true, false, "")
+	case resource.StructName == "SettingMdns":
+		// UniFi Network 9+ limits mDNS to some networks; ace.jar's field list does not have these yet.
+		baseType.Fields["EnabledFor"] = NewFieldInfo("EnabledFor", "enabled_for", "string", "", "non-generated field", true, false, "")
+		baseType.Fields["EnabledForNetworkIDs"] = NewFieldInfo("EnabledForNetworkIDs", "enabled_for_network_ids", "string", "", "non-generated field", true, true, "")
 	case resource.StructName == "User":
 		baseType.Fields[" IP"] = NewFieldInfo("IP", "ip", "string", createValidations(false, validation{v: ip}), "non-generated field", true, false, "")
 		baseType.Fields[" DevIdOverride"] = NewFieldInfo("DevIdOverride", "dev_id_override", "int", "", "non-generated field", true, false, "")
