@@ -12,8 +12,19 @@ func (c *client) CreateAPGroup(ctx context.Context, site string, d *APGroup) (*A
 	return c.createAPGroup(ctx, site, d)
 }
 
+// GetAPGroup returns the AP group with the given ID. It reads the list of AP groups, because UniFi Network answers a
+// GET of a single AP group (v2 apgroups/{id}) with 405 Method Not Allowed.
 func (c *client) GetAPGroup(ctx context.Context, site, id string) (*APGroup, error) {
-	return c.getAPGroup(ctx, site, id)
+	groups, err := c.listAPGroup(ctx, site)
+	if err != nil {
+		return nil, err
+	}
+	for i := range groups {
+		if groups[i].ID == id {
+			return &groups[i], nil
+		}
+	}
+	return nil, ErrNotFound
 }
 
 func (c *client) DeleteAPGroup(ctx context.Context, site, id string) error {
