@@ -29,6 +29,7 @@ var expectedSettingTypes = map[string]any{
 	SettingLcmKey:                 &SettingLcm{},
 	SettingLocaleKey:              &SettingLocale{},
 	SettingMagicSiteToSiteVpnKey:  &SettingMagicSiteToSiteVpn{},
+	SettingMdnsKey:                &SettingMdns{},
 	SettingMgmtKey:                &SettingMgmt{},
 	SettingNetflowKey:             &SettingNetflow{},
 	SettingNetworkOptimizationKey: &SettingNetworkOptimization{},
